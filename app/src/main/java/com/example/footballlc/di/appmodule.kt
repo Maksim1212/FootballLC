@@ -3,8 +3,12 @@ package com.example.footballlc.di
 import com.example.footballlc.BuildConfig
 import com.example.footballlc.data.network.FootballApi
 import com.example.footballlc.data.repository.FootballRepository
-import com.example.footballlc.domain.usecase.GetMatchInformationUseCase
+import com.example.footballlc.domain.usecase.CombineMatchesAndTeamsUseCase
+import com.example.footballlc.domain.usecase.GetLineupsUseCase
+import com.example.footballlc.domain.usecase.GetMatchesUseCase
+import com.example.footballlc.domain.usecase.GetTeamsUseCase
 import com.example.footballlc.presentation.LiveViewModel
+import com.example.footballlc.presentation.MVI.LineupsViewModel
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import okhttp3.Interceptor
@@ -48,7 +52,23 @@ val appModule = module {
 
     single { FootballRepository(get()) }
 
-    factory { GetMatchInformationUseCase(get()) }
+    single { GetMatchesUseCase(get()) }
+    single { GetTeamsUseCase(get()) }
+    single { CombineMatchesAndTeamsUseCase() }
+    single { GetLineupsUseCase(get()) }
 
-    viewModel { LiveViewModel(get()) }
+    viewModel {
+        LiveViewModel(
+            getMatchesUseCase = get(),
+            getTeamsUseCase = get(),
+            combineUseCase = get()
+        )
+    }
+
+    viewModel {
+        LineupsViewModel(
+            getLineupsUseCase = get(),
+            getTeamsUseCase = get()
+        )
+    }
 }

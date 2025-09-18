@@ -1,6 +1,8 @@
 package com.example.footballlc.data.repository
 
+import com.example.footballlc.data.model.LineupWrapperDto
 import com.example.footballlc.data.model.MatchDto
+import com.example.footballlc.data.model.TeamDto
 import com.example.footballlc.data.network.FootballApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
@@ -32,5 +34,13 @@ class FootballRepository(
         )
 
         emit(matches)
+    }
+
+    fun getTeamsFlow(leagueId: Int): Flow<List<TeamDto>> = flow {
+        emit(footballApi.getTeams(leagueId = leagueId))
+    }
+
+    fun getLineups(matchId: String): Flow<Map<String, LineupWrapperDto>> = flow {
+        emit(footballApi.getLineups(matchId = matchId))
     }
 }

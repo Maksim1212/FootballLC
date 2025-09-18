@@ -1,20 +1,25 @@
 package com.example.footballlc.presentation.MVI
 
 import androidx.compose.runtime.Stable
+import com.example.footballlc.domain.entity.MatchInformationEntity
 
-@Stable
-data class LiveUiState(
-    val isLoading: Boolean = false,
-    val matches: List<HomeMatch> = emptyList(),
-    val errorMessage: String? = null
-)
+sealed interface LiveUiState {
+
+    data class Success(
+        val list: List<MatchInformationEntity>
+    ) : LiveUiState
+
+    data object Loading : LiveUiState
+    data class Error(val message: String) : LiveUiState
+}
 
 @Stable
 data class HomeMatch(
-    val team1: String = "",
-    val team2: String = "",
-    val image1: String = "",
-    val image2: String = "",
-    val date: String = "",
-    val time: String = ""
+    val id: String,
+    val team1: String,
+    val badgeUrl1: String?,
+    val team2: String,
+    val badgeUrl2: String?,
+    val date: String,
+    val time: String
 )

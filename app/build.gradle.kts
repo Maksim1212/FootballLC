@@ -92,4 +92,7 @@ dependencies {
     // Elmslie
     implementation(libs.elmslie.core.v300)
     implementation(libs.elmslie.android.v300)
+
+    // Navigation
+    implementation(libs.androidx.navigation.compose)
 }
